@@ -6,10 +6,18 @@ public class DigitalVideoDisc {
 	private String director;
 	private int length;
 	private float cost;
+	private int id;
+	private static int nbDigitalVideoDisc=0;
+	
+	public DigitalVideoDisc() {
+		super();
+		this.id = nbDigitalVideoDisc++;
+	}
 	
 	public DigitalVideoDisc(String title) {
 		super();
 		this.title = title;
+		this.id = nbDigitalVideoDisc++;
 	}
 	
 	public DigitalVideoDisc(String title, String category, float cost) {
@@ -17,6 +25,7 @@ public class DigitalVideoDisc {
 		this.title = title;
 		this.category = category;
 		this.cost = cost;
+		this.id = nbDigitalVideoDisc++;
 	}
 
 	public DigitalVideoDisc(String title, String category, String director, float cost) {
@@ -25,6 +34,7 @@ public class DigitalVideoDisc {
 		this.category = category;
 		this.director = director;
 		this.cost = cost;
+		this.id = nbDigitalVideoDisc++;
 	}
 
 	public DigitalVideoDisc(String title, String category, String director, int length, float cost) {
@@ -34,6 +44,7 @@ public class DigitalVideoDisc {
 		this.director = director;
 		this.length = length;
 		this.cost = cost;
+		this.id = nbDigitalVideoDisc++;
 	}
 	
 	public void setTitle(String title) {
@@ -53,5 +64,8 @@ public class DigitalVideoDisc {
 	}
 	public float getCost() {
 		return cost;
+	}
+	public int getId() {
+		return id;
 	}
 }

@@ -25,6 +25,9 @@ public class Aims {
 		System.out.println("Total Cost is: ");
 		System.out.println(anOrder.totalCost());
 		System.out.println();
+		
+		System.out.println(dvd1.getId());
+		System.out.println(dvd3.getId());
 	}
 
 }
