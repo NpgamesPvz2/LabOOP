@@ -26,6 +26,9 @@ public class Aims {
 		System.out.println(anOrder.totalCost());
 		System.out.println();
 		
+		anOrder.removeDigitalVideoDisc(dvd1);
+		System.out.println();
+		
 		System.out.println(dvd1.getId());
 		System.out.println(dvd3.getId());
 	}
