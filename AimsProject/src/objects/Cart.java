@@ -29,7 +29,7 @@ public class Cart {
 	
 	public void removeDigitalVideoDisc(DigitalVideoDisc disc) {
 		for (int i=0;i<MAX_NUMBERS_ORDERED;++i) {
-			if (itemsOrdered[i]==disc) {
+			if (itemsOrdered[i]!=null&&itemsOrdered[i].equals(disc)) {
 				--qtyOrdered;
 				System.out.println("The disc has been removed!");
 				for (int j=i+1;j<MAX_NUMBERS_ORDERED;++j) {
