@@ -84,4 +84,22 @@ public class Cart {
 		}
 		return sum;
 	}
+	
+	public void print() {
+		System.out.println("***********************CART***********************");
+		System.out.println("Ordered Items:");
+		int Num=0;
+		float TotalCost=0;
+		for (int i=0;i<MAX_NUMBERS_ORDERED;++i) {
+			if (itemsOrdered[i]!=null) {
+				++Num;
+				DigitalVideoDisc dvd=itemsOrdered[i];
+				System.out.println(Num+". DVD - "+dvd.getTitle()+" - "+dvd.getCategory() + " - "
+				+ dvd.getDirector()+" - "+dvd.getLength()+": "+dvd.getCost()+" $");
+				TotalCost+=dvd.getCost();
+			}
+		}
+		System.out.println("Total cost: "+TotalCost);
+		System.out.println("***************************************************");
+	}
 }
