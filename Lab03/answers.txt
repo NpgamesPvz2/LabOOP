@@ -2,3 +2,13 @@ Question: Try to add a method addDigitalVideoDisc which allows to pass an arbitr
 arguments for dvd. Compare to an array parameter. What do you prefer in this case?
 Answer: In this case, I prefer the method allowing to pass an arbitrary number of arguments rather than an array parameter
 because it provides a simpler interface. For example, addDigitalVideoDisc(dvd1,dvd2,dvd3)
+
+Question: After the call of swap(jungleDVD, cinderellaDVD) why does the title of these two objects still remain?
+Answer: After the call of the method, JAVA will initialize two variables, copy the references of objects 'jungleDVD' and 'cinderellaDVD'
+and assign the references to these variables, then just swap the references from two objects. So, two objects in the
+parameter list still remain
+
+Question: After the call of changeTitle(jungleDVD, cinderellaDVD.getTitle()) why is the title of the JungleDVD changed?
+Answer: After the call of the method, JAVA will copy the reference of string and assign to the attribute "title" of the object
+whose reference got from the object in the parameter list. So, the title of the object is changed. And 'jungleDVD' object holding
+the same reference is also changed.
