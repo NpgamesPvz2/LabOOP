@@ -1,0 +1,4 @@
+Question: Try to add a method addDigitalVideoDisc which allows to pass an arbitrary number of
+arguments for dvd. Compare to an array parameter. What do you prefer in this case?
+Answer: In this case, I prefer the method allowing to pass an arbitrary number of arguments rather than an array parameter
+because it provides a simpler interface. For example, addDigitalVideoDisc(dvd1,dvd2,dvd3)
