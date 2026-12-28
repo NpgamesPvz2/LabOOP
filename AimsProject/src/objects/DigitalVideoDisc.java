@@ -1,4 +1,4 @@
-package hust.soict.dsai.aims.disc;
+package objects;
 
 public class DigitalVideoDisc {
 	private String title;

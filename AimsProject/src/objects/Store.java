@@ -1,6 +1,4 @@
-package hust.soict.dsai.aims.store;
-
-import hust.soict.dsai.aims.disc.DigitalVideoDisc;
+package objects;
 
 public class Store {
 	public static final int MAX_NUMBERS_STORED = 1000;
