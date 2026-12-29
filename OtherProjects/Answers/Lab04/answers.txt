@@ -22,3 +22,23 @@ Book - Tuyen ngon cua Dang Cong San - Manifesto: 18.99 $
 With classes not overriding toString method, JAVA will print a string containing package name, class name plus
 "@" and object's hash code. In the mean time, JAVA will run the custom toString method and print the result of that
 method instead.
+
+12. Question: Alternatively, to compare items in the cart, instead of using Comparator, we can use the
+Comparable interface and override the compareTo() method. You can refer to the Java docs to see the
+information of this interface.
+Suppose we are taking this Comparable interface approach.
+- What class should implement the Comparable interface?
+- In those classes, how should you implement the compareTo() method be to reflect the ordering that we
+want?
+- Can we have two ordering rules of the item (by title then cost and by cost then title) if we use this
+Comparable interface approach?
+- Suppose the DVDs has a different ordering rule from the other media types, that is by title, then decreasing
+length, then cost. How would you modify your code to allow this?
+
+Answer: 
+- Media class should implement the Comparable interface, Book, Disc, CompactDisc, DigitalVideoDisc inherit
+this implementation
+- Check if two objects are equal according to the first ordering rule. If yes, conclude. Otherwise,
+compare two objects by the second ordering rule
+- No with only one class
+- Override the compareTo() method in DigitalVideoDisc class to follow new ordering rule
