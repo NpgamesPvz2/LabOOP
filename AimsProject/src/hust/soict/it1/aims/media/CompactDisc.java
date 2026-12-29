@@ -3,7 +3,7 @@ package hust.soict.it1.aims.media;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CompactDisc extends Media {
+public class CompactDisc extends Media implements Playable {
 	private String artist;
 	private List<Track> tracks = new ArrayList<Track>();
 	
@@ -39,5 +39,15 @@ public class CompactDisc extends Media {
 		}
 		tracks.remove(track);
 		System.out.println("This track has been removed!");
+	}
+	
+	public void play() {
+		System.out.println("Playing CD: " + this.getTitle());
+		System.out.println("CD length: " + this.getLength());
+		int Num=0;
+		for (Track t: tracks) {
+			System.out.println("Track Number "+(++Num)+":");
+			t.play();
+		}
 	}
 }

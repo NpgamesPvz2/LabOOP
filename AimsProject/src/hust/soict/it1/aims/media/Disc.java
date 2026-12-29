@@ -1,11 +1,19 @@
 package hust.soict.it1.aims.media;
 
 public class Disc extends Media {
-	protected int length;
-	protected String director;
+	private int length;
+	private String director;
 	
 	public Disc() {
 		
+	}
+
+	public void setLength(int length) {
+		this.length = length;
+	}
+
+	public void setDirector(String director) {
+		this.director = director;
 	}
 
 	public int getLength() {

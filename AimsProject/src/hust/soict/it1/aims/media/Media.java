@@ -1,10 +1,10 @@
 package hust.soict.it1.aims.media;
 
 public abstract class Media {
-	protected int id;
-	protected String title;
-	protected String category;
-	protected float cost;
+	private int id;
+	private String title;
+	private String category;
+	private float cost;
 	
 	public Media() {
 		
