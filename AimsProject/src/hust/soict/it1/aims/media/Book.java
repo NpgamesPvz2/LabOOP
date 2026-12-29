@@ -5,15 +5,17 @@ import java.util.List;
 
 public class Book extends Media {
 	private List<String> authors = new ArrayList<String>();
+	private static int nbBook=0;
 	
 	public Book() {
-		
+		this.setId(++nbBook);
 	}
 	
 	public Book(String title, String category, float cost) {
 		this.setTitle(title);
 		this.setCategory(category);
 		this.setCost(cost);
+		this.setId(++nbBook);
 	}
 
 	public void addAuthor(String author) {
@@ -34,4 +36,7 @@ public class Book extends Media {
 		System.out.println("This author name has been removed!");
 	}
 	
+	public String toString() {
+		return "Book - "+this.getTitle()+" - "+this.getCategory()+": "+this.getCost()+" $";
+	}
 }
