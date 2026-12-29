@@ -1,2 +1,9 @@
 Question: Which classes are aggregates of other classes?
 Answer: Cart and Store classes are aggregates of Media class. CompactDisc class is aggregate of Track class
+
+Question: For example, in the Media class, you must cast the Object obj to a Media, and then 
+check the equality of the two objects’ attributes as the above requirements (i.e. title for Media; 
+title and length for Track). If the passing object is not an instance of Media, what happens?
+Answer: It depends on which class of the passing object:
+If the class is a subclass of Media, the method still runs normally
+Otherwise, it will return false whatever the value of all attributes of the passing object

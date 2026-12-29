@@ -22,6 +22,12 @@ public class Aims {
 				"Manifesto", 18.99f);
 		anOrder.addMedia(media3);
 		
+		DigitalVideoDisc media4 = new DigitalVideoDisc("The Lion King",
+				"Parody", "Adam Sandler",90, 0f);
+		anOrder.addMedia(media1);
+		
+		Object obj = new Object();
+		
 		System.out.println("Total Cost is: ");
 		System.out.println(anOrder.totalCost());
 		System.out.println();
@@ -34,8 +40,9 @@ public class Aims {
 		anOrder.removeMedia(media1);
 		System.out.println();
 		
-		/*System.out.println(dvd1.getId());
-		System.out.println(dvd3.getId());*/
+		System.out.println(media1.equals(media3));
+		System.out.println(media1.equals(media4));
+		System.out.println(media4.equals(obj));
 	}
 
 }
