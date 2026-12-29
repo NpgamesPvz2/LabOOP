@@ -18,6 +18,14 @@ public class DigitalVideoDisc extends Disc implements Playable {
 		this.setCost(cost);
 		this.setId(++nbDigitalVideoDisc);
 	}
+	
+	public DigitalVideoDisc(String title, String category, String director, float cost) {
+		this.setTitle(title);
+		this.setCategory(category);
+		this.setDirector(director);
+		this.setCost(cost);
+		this.setId(++nbDigitalVideoDisc);
+	}
 
 	public DigitalVideoDisc(String title, String category, String director, int length, float cost) {
 		this.setTitle(title);

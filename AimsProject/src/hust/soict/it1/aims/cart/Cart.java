@@ -7,7 +7,24 @@ import hust.soict.it1.aims.media.Media;
 public class Cart {
 	private ArrayList<Media> itemsOrdered = new ArrayList<Media>();
 	
+	public ArrayList<Media> getItemsOrdered() {
+		return itemsOrdered;
+	}
+
+	public int getItemsOrderedSize() {
+		return itemsOrdered.size();
+	}
+	
+	public boolean contains(Media media) {
+		for (Media m: itemsOrdered) if (m.equals(media)) return true;
+		return false;
+	}
+	
 	public void addMedia(Media media) {
+		if (this.contains(media)) {
+			System.out.println("This item already exists!");
+			return;
+		}
 		itemsOrdered.add(media);
 		System.out.println("This item has been added!");
 	}
@@ -63,5 +80,9 @@ public class Cart {
 			}
 		}
 		if (Num==0) System.out.println("No discs have been found!");
+	}
+	
+	public void emptyCart() {
+		itemsOrdered.clear();
 	}
 }

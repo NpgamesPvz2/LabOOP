@@ -5,15 +5,17 @@ import java.util.ArrayList;
 public class CompactDisc extends Media implements Playable {
 	private String artist;
 	private ArrayList<Track> tracks = new ArrayList<Track>();
+	private static int nbCD=0;
 	
 	public CompactDisc() {
-		
+		this.setId(++nbCD);
 	}
 	
 	public CompactDisc(String title, String category, float cost) {
 		this.setTitle(title);
 		this.setCategory(category);
 		this.setCost(cost);
+		this.setId(++nbCD);
 	}
 	
 	public CompactDisc(String title, String category, String artist, float cost) {
@@ -21,6 +23,7 @@ public class CompactDisc extends Media implements Playable {
 		this.setCategory(category);
 		this.artist = artist;
 		this.setCost(cost);
+		this.setId(++nbCD);
 	}
 
 	public String getArtist() {

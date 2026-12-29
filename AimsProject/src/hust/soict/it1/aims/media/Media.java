@@ -61,7 +61,7 @@ public abstract class Media {
 	}
 	
 	public boolean equals(Media obj) {
-		if (obj.getTitle()==this.title) return true;
+		if (obj.getTitle().equals(this.title)) return true;
 		return false;
 	}
 }
