@@ -34,4 +34,7 @@ public class Book extends Media {
 		System.out.println("This author name has been removed!");
 	}
 	
+	public String toString() {
+		return "Book - "+this.getTitle()+" - "+this.getCategory()+": "+this.getCost()+" $";
+	}
 }

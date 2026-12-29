@@ -29,11 +29,6 @@ public class Cart {
 		return sum;
 	}
 	
-	public static void printInfo(Media media) {
-		System.out.println("Media - "+media.getTitle()+" - "+media.getCategory() +
-				": "+media.getCost()+" $");
-	}
-	
 	public void print() {
 		System.out.println("***********************CART***********************");
 		System.out.println("Ordered Items:");
@@ -41,8 +36,7 @@ public class Cart {
 		float TotalCost=0;
 		for (Media m: itemsOrdered) {
 			++Num;
-			System.out.print(Num+". ");
-			printInfo(m);
+			System.out.println(Num+". "+m.toString());
 			TotalCost+=m.getCost();
 		}
 		System.out.println("Total cost: "+TotalCost);
@@ -54,8 +48,7 @@ public class Cart {
 		int Num=0;
 		for (int i=itemsOrdered.size()-1;i>=0;--i) {
 			if (itemsOrdered.get(i).getId()==id) {
-				System.out.print((++Num)+". ");
-				printInfo(itemsOrdered.get(i));
+				System.out.println((++Num)+". "+itemsOrdered.get(i).toString());
 			}
 		}
 		if (Num==0) System.out.println("No discs have been found!");
@@ -66,8 +59,7 @@ public class Cart {
 		int Num=0;
 		for (int i=itemsOrdered.size()-1;i>=0;--i) {
 			if (itemsOrdered.get(i).isMatch(title)==true) {
-				System.out.print((++Num)+". ");
-				printInfo(itemsOrdered.get(i));
+				System.out.println((++Num)+". "+itemsOrdered.get(i).toString());
 			}
 		}
 		if (Num==0) System.out.println("No discs have been found!");

@@ -62,4 +62,9 @@ public class CompactDisc extends Media implements Playable {
 			t.play();
 		}
 	}
+	
+	public String toString() {
+		return "CD - "+this.getTitle()+" - "+this.getCategory()+" - "+
+				this.getArtist()+" - "+this.getLength()+": "+this.getCost()+" $";
+	}
 }
