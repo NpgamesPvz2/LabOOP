@@ -1,6 +1,6 @@
 package hust.soict.it1.test.disc;
 
-import hust.soict.it1.aims.disc.DigitalVideoDisc;
+import hust.soict.it1.aims.media.DigitalVideoDisc;
 
 public class TestPassingParameter {
 

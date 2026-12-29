@@ -1,12 +1,8 @@
-package hust.soict.it1.aims.disc;
+package hust.soict.it1.aims.media;
 
-public class DigitalVideoDisc {
-	private String title;
-	private String category;
+public class DigitalVideoDisc extends Media {
 	private String director;
 	private int length;
-	private float cost;
-	private int id;
 	private static int nbDigitalVideoDisc=0;
 	
 	public DigitalVideoDisc() {
@@ -47,26 +43,20 @@ public class DigitalVideoDisc {
 		this.id = ++nbDigitalVideoDisc;
 	}
 	
-	public void setTitle(String title) {
-		this.title = title;
+	public void setDirector(String director) {
+		this.director = director;
 	}
-	public String getTitle() {
-		return title;
+
+	public void setLength(int length) {
+		this.length = length;
 	}
-	public String getCategory() {
-		return category;
-	}
+
 	public String getDirector() {
 		return director;
 	}
+	
 	public int getLength() {
 		return length;
-	}
-	public float getCost() {
-		return cost;
-	}
-	public int getId() {
-		return id;
 	}
 	
 	public boolean isMatch(String title) {
