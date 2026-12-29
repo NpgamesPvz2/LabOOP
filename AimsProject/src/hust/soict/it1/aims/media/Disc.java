@@ -7,6 +7,24 @@ public class Disc extends Media {
 	public Disc() {
 		
 	}
+	
+	public Disc(String title) {
+		this.setTitle(title);
+	}
+	
+	public Disc(String title, String category, float cost) {
+		this.setTitle(title);
+		this.setCategory(category);
+		this.setCost(cost);
+	}
+	
+	public Disc(String title, String category, String director, int length, float cost) {
+		this.setTitle(title);
+		this.setCategory(category);
+		this.setLength(length);
+		this.setDirector(director);
+		this.setCost(cost);
+	}
 
 	public void setLength(int length) {
 		this.length = length;

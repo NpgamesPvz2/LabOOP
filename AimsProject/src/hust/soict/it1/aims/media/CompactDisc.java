@@ -1,14 +1,26 @@
 package hust.soict.it1.aims.media;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class CompactDisc extends Media implements Playable {
 	private String artist;
-	private List<Track> tracks = new ArrayList<Track>();
+	private ArrayList<Track> tracks = new ArrayList<Track>();
 	
 	public CompactDisc() {
 		
+	}
+	
+	public CompactDisc(String title, String category, float cost) {
+		this.setTitle(title);
+		this.setCategory(category);
+		this.setCost(cost);
+	}
+	
+	public CompactDisc(String title, String category, String artist, float cost) {
+		this.setTitle(title);
+		this.setCategory(category);
+		this.artist = artist;
+		this.setCost(cost);
 	}
 
 	public String getArtist() {

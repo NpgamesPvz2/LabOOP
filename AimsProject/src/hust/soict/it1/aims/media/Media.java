@@ -42,5 +42,13 @@ public abstract class Media {
 		this.cost = cost;
 	}
 	
-	
+	public boolean isMatch(String title) {
+		String[] TitleWords=title.split(" ");
+		String[] Words=this.getTitle().split(" ");
+		for (String Word:Words) {
+			for (String WordT:TitleWords) 
+				if (Word.compareToIgnoreCase(WordT)==0) return true;
+		}
+		return false;
+	}
 }
