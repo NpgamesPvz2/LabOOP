@@ -16,6 +16,7 @@ public class Book extends Media {
 			return;
 		}
 		authors.add(author);
+		System.out.println("This author name has been added!");
 	}
 	
 	public void removeAuthor(String author) {
@@ -24,6 +25,7 @@ public class Book extends Media {
 			return;
 		}
 		authors.remove(author);
+		System.out.println("This author name has been removed!");
 	}
 	
 }

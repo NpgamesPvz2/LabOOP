@@ -1,8 +1,6 @@
 package hust.soict.it1.aims.media;
 
-public class DigitalVideoDisc extends Media {
-	private String director;
-	private int length;
+public class DigitalVideoDisc extends Disc {
 	private static int nbDigitalVideoDisc=0;
 	
 	public DigitalVideoDisc() {
@@ -41,22 +39,6 @@ public class DigitalVideoDisc extends Media {
 		this.length = length;
 		this.cost = cost;
 		this.id = ++nbDigitalVideoDisc;
-	}
-	
-	public void setDirector(String director) {
-		this.director = director;
-	}
-
-	public void setLength(int length) {
-		this.length = length;
-	}
-
-	public String getDirector() {
-		return director;
-	}
-	
-	public int getLength() {
-		return length;
 	}
 	
 	public boolean isMatch(String title) {

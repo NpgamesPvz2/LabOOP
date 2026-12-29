@@ -1,0 +1,43 @@
+package hust.soict.it1.aims.media;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class CompactDisc extends Media {
+	private String artist;
+	private List<Track> tracks = new ArrayList<Track>();
+	
+	public CompactDisc() {
+		
+	}
+
+	public String getArtist() {
+		return artist;
+	}
+	
+	public int getLength() {
+		int sum=0;
+		for (Track t: tracks) {
+			sum+=t.getLength();
+		}
+		return sum;
+	}
+	
+	public void addTrack(Track track) {
+		if (tracks.contains(track)==true) {
+			System.out.println("This track already exists!");
+			return;
+		}
+		tracks.add(track);
+		System.out.println("This track has been added!");
+	}
+	
+	public void removeTrack(Track track) {
+		if (tracks.contains(track)==false) {
+			System.out.println("This author name doesn't exist!");
+			return;
+		}
+		tracks.remove(track);
+		System.out.println("This track has been removed!");
+	}
+}
