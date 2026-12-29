@@ -1,34 +1,23 @@
 package hust.soict.it1.aims.store;
 
-import hust.soict.it1.aims.media.DigitalVideoDisc;
+import java.util.ArrayList;
+
+import hust.soict.it1.aims.media.Media;
 
 public class Store {
-	public static final int MAX_NUMBERS_STORED = 1000;
-	private DigitalVideoDisc itemsInStore[] = new DigitalVideoDisc[MAX_NUMBERS_STORED];
-	
-	public void addDVD(DigitalVideoDisc dvd) {
-		for (int i=0;i<MAX_NUMBERS_STORED;++i) {
-			if (itemsInStore[i]==null) {
-				itemsInStore[i]=dvd;
-				System.out.println("The disc has been added!");
-				return;
-			}
-		}
-		System.out.println("The store is already full!");
+	private ArrayList<Media> itemsInStore = new ArrayList<Media>();
+		
+	public void addMedia(Media media) {
+		itemsInStore.add(media);
+		System.out.println("This item has been added!");
 	}
 	
-	public void removeDVD(DigitalVideoDisc dvd) {
-		for (int i=0;i<MAX_NUMBERS_STORED;++i) {
-			if (itemsInStore[i]!=null&&itemsInStore[i].equals(dvd)) {
-				itemsInStore[i]=null;
-				System.out.println("The disc has been removed!");
-				for (int j=i+1;j<MAX_NUMBERS_STORED;++j) {
-					itemsInStore[j-1]=itemsInStore[j];
-				}
-				itemsInStore[MAX_NUMBERS_STORED-1]=null;
-				return;
-			}
+	public void removeMedia(Media media) {
+		if (itemsInStore.contains(media)==false) {
+			System.out.println("This item doesn't exist!");
+			return;
 		}
-		System.out.println("Couldn't find the disc!");
+		itemsInStore.remove(media);
+		System.out.println("This item has been removed!");
 	}
 }

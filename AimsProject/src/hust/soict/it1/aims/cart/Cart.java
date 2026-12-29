@@ -1,60 +1,36 @@
 package hust.soict.it1.aims.cart;
 
-import hust.soict.it1.aims.media.DigitalVideoDisc;
+import java.util.ArrayList;
+
+import hust.soict.it1.aims.media.Media;
 
 public class Cart {
-	public static final int MAX_NUMBERS_ORDERED = 20;
-	private DigitalVideoDisc itemsOrdered[] = new DigitalVideoDisc[MAX_NUMBERS_ORDERED];
-	private int qtyOrdered = 0;
+	private ArrayList<Media> itemsOrdered = new ArrayList<Media>();
 	
-	public void addDigitalVideoDisc(DigitalVideoDisc... dvdList) {
-		if (qtyOrdered+dvdList.length>MAX_NUMBERS_ORDERED) {
-			System.out.println("The cart will be full!");
-			return;
-		}
-		if (dvdList.length==0) {
-			System.out.println("The list is empty!");
-			return;
-		}
-		int j=0;
-		for (int i=0;i<MAX_NUMBERS_ORDERED;++i) {
-			if (itemsOrdered[i]==null) {
-				itemsOrdered[i] = dvdList[j];
-				++j;
-				if (j==dvdList.length) {
-					System.out.println("The discs have been added!");
-					return;
-				}
-			}
-		}
+	public void addMedia(Media media) {
+		itemsOrdered.add(media);
+		System.out.println("This item has been added!");
 	}
 	
-	public void removeDigitalVideoDisc(DigitalVideoDisc disc) {
-		for (int i=0;i<MAX_NUMBERS_ORDERED;++i) {
-			if (itemsOrdered[i]!=null&&itemsOrdered[i].equals(disc)) {
-				--qtyOrdered;
-				System.out.println("The disc has been removed!");
-				for (int j=i+1;j<MAX_NUMBERS_ORDERED;++j) {
-					itemsOrdered[j-1]=itemsOrdered[j];
-				}
-				itemsOrdered[MAX_NUMBERS_ORDERED-1]=null;
-				return;
-			}
+	public void removeMedia(Media media) {
+		if (itemsOrdered.contains(media)==false) {
+			System.out.println("This item doesn't exist!");
+			return;
 		}
-		System.out.println("Couldn't find the disc!");
+		itemsOrdered.remove(media);
+		System.out.println("This item has been removed!");
 	}
 	
 	public float totalCost() {
 		float sum = 0;
-		for (int i=0;i<MAX_NUMBERS_ORDERED;++i) {
-			if (itemsOrdered[i]!=null) {
-				sum += itemsOrdered[i].getCost();
-			}
+		for (Media i: itemsOrdered) {
+			sum+=i.getCost();
 		}
 		return sum;
 	}
 	
-	public static void printInfo(DigitalVideoDisc dvd) {
+	/*
+	public static void printInfo(Media dvd) {
 		System.out.println("DVD - "+dvd.getTitle()+" - "+dvd.getCategory() + " - "
 				+ dvd.getDirector()+" - "+dvd.getLength()+": "+dvd.getCost()+" $");
 	}
@@ -99,4 +75,5 @@ public class Cart {
 		}
 		if (Num==0) System.out.println("No discs have been found!");
 	}
+	*/
 }

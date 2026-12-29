@@ -9,6 +9,13 @@ public class Book extends Media {
 	public Book() {
 		
 	}
+	
+	public Book(String title, String category, float cost) {
+		super();
+		this.setTitle(title);
+		this.setCategory(category);
+		this.setCost(cost);
+	}
 
 	public void addAuthor(String author) {
 		if (authors.contains(author)==true) {
