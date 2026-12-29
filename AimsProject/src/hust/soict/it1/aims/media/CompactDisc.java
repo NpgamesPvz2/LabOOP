@@ -10,16 +10,17 @@ public class CompactDisc extends Media implements Playable {
 		
 	}
 	
-	public CompactDisc(String title, String category, String artist, float cost) {
-		super();
+	public CompactDisc(String title, String category, float cost) {
 		this.setTitle(title);
 		this.setCategory(category);
-		this.setArtist(artist);
 		this.setCost(cost);
 	}
 	
-	public void setArtist(String artist) {
-		this.artist=artist;
+	public CompactDisc(String title, String category, String artist, float cost) {
+		this.setTitle(title);
+		this.setCategory(category);
+		this.artist = artist;
+		this.setCost(cost);
 	}
 
 	public String getArtist() {

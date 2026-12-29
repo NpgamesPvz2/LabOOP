@@ -1,0 +1,2 @@
+Question: Which classes are aggregates of other classes?
+Answer: Cart and Store classes are aggregates of Media class. CompactDisc class is aggregate of Track class

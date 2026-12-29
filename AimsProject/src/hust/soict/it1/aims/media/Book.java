@@ -11,7 +11,6 @@ public class Book extends Media {
 	}
 	
 	public Book(String title, String category, float cost) {
-		super();
 		this.setTitle(title);
 		this.setCategory(category);
 		this.setCost(cost);

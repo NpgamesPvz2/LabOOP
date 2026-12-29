@@ -29,10 +29,9 @@ public class Cart {
 		return sum;
 	}
 	
-	/*
-	public static void printInfo(Media dvd) {
-		System.out.println("DVD - "+dvd.getTitle()+" - "+dvd.getCategory() + " - "
-				+ dvd.getDirector()+" - "+dvd.getLength()+": "+dvd.getCost()+" $");
+	public static void printInfo(Media media) {
+		System.out.println("Media - "+media.getTitle()+" - "+media.getCategory() +
+				": "+media.getCost()+" $");
 	}
 	
 	public void print() {
@@ -40,13 +39,11 @@ public class Cart {
 		System.out.println("Ordered Items:");
 		int Num=0;
 		float TotalCost=0;
-		for (int i=0;i<MAX_NUMBERS_ORDERED;++i) {
-			if (itemsOrdered[i]!=null) {
-				++Num;
-				System.out.print(Num+". ");
-				printInfo(itemsOrdered[i]);
-				TotalCost+=itemsOrdered[i].getCost();
-			}
+		for (Media m: itemsOrdered) {
+			++Num;
+			System.out.print(Num+". ");
+			printInfo(m);
+			TotalCost+=m.getCost();
 		}
 		System.out.println("Total cost: "+TotalCost);
 		System.out.println("***************************************************");
@@ -54,26 +51,25 @@ public class Cart {
 	
 	public void searchByIdInCart(int id) {
 		System.out.println("Results:");
-		for (int i=MAX_NUMBERS_ORDERED-1;i>=0;--i) {
-			if (itemsOrdered[i]!=null&&itemsOrdered[i].getId()==id) {
-				printInfo(itemsOrdered[i]);
-				return;
+		int Num=0;
+		for (int i=itemsOrdered.size()-1;i>=0;--i) {
+			if (itemsOrdered.get(i).getId()==id) {
+				System.out.print((++Num)+". ");
+				printInfo(itemsOrdered.get(i));
 			}
 		}
-		System.out.println("No discs have been found!");
+		if (Num==0) System.out.println("No discs have been found!");
 	}
 	
 	public void searchByTitleInCart(String title) {
 		System.out.println("Results:");
 		int Num=0;
-		for (int i=MAX_NUMBERS_ORDERED-1;i>=0;--i) {
-			if (itemsOrdered[i]!=null&&itemsOrdered[i].isMatch(title)) {
-				++Num;
-				System.out.print(Num+". ");
-				printInfo(itemsOrdered[i]);
+		for (int i=itemsOrdered.size()-1;i>=0;--i) {
+			if (itemsOrdered.get(i).isMatch(title)==true) {
+				System.out.print((++Num)+". ");
+				printInfo(itemsOrdered.get(i));
 			}
 		}
 		if (Num==0) System.out.println("No discs have been found!");
 	}
-	*/
 }

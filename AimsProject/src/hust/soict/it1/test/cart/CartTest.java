@@ -22,13 +22,13 @@ public class CartTest {
 				"Animation", 18.99f);
 		cart.addMedia(dvd3);
 		
-		/*//Test the print method
+		//Test the print method
 		cart.print();
 		//To-do: Test the search methods here
 		cart.searchByIdInCart(2);
 		cart.searchByIdInCart(4);
 		cart.searchByTitleInCart("star lion");
-		cart.searchByTitleInCart("idk");*/
+		cart.searchByTitleInCart("idk");
 	}
 
 }
