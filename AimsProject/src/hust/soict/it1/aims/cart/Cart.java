@@ -1,18 +1,17 @@
 package hust.soict.it1.aims.cart;
 
-import java.util.ArrayList;
+import java.util.function.Predicate;
 
 import hust.soict.it1.aims.media.Media;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 
 public class Cart {
-	private ArrayList<Media> itemsOrdered = new ArrayList<Media>();
+	private ObservableList<Media> itemsOrdered = FXCollections.observableArrayList();
 	
-	public ArrayList<Media> getItemsOrdered() {
+	public ObservableList<Media> getItemsOrdered() {
 		return itemsOrdered;
-	}
-
-	public int getItemsOrderedSize() {
-		return itemsOrdered.size();
 	}
 	
 	public boolean contains(Media media) {
@@ -20,22 +19,24 @@ public class Cart {
 		return false;
 	}
 	
-	public void addMedia(Media media) {
-		if (this.contains(media)) {
-			System.out.println("This item already exists!");
-			return;
+	public boolean addMedia(Media media) {
+		if (contains(media)) {
+			System.out.println("This item already exists");
+			return false;
 		}
 		itemsOrdered.add(media);
-		System.out.println("This item has been added!");
+		System.out.println("This item has been added");
+		return true;
 	}
 	
-	public void removeMedia(Media media) {
-		if (itemsOrdered.contains(media)==false) {
-			System.out.println("This item doesn't exist!");
-			return;
+	public boolean removeMedia(Media media) {
+		if (contains(media)==false) {
+			System.out.println("This item doesn't exist");
+			return false;
 		}
 		itemsOrdered.remove(media);
-		System.out.println("This item has been removed!");
+		System.out.println("This item has been removed");
+		return true;
 	}
 	
 	public float totalCost() {
@@ -47,42 +48,25 @@ public class Cart {
 	}
 	
 	public void print() {
-		System.out.println("***********************CART***********************");
-		System.out.println("Ordered Items:");
-		int Num=0;
-		float TotalCost=0;
-		for (Media m: itemsOrdered) {
-			++Num;
-			System.out.println(Num+". "+m.toString());
-			TotalCost+=m.getCost();
-		}
-		System.out.println("Total cost: "+TotalCost);
-		System.out.println("***************************************************");
+		
 	}
 	
-	public void searchByIdInCart(int id) {
-		System.out.println("Results:");
-		int Num=0;
-		for (int i=itemsOrdered.size()-1;i>=0;--i) {
-			if (itemsOrdered.get(i).getId()==id) {
-				System.out.println((++Num)+". "+itemsOrdered.get(i).toString());
-			}
-		}
-		if (Num==0) System.out.println("No discs have been found!");
+	public FilteredList<Media> searchByIdInCart(int id) {
+		FilteredList<Media> fItemsOrdered = new FilteredList<>(itemsOrdered);
+		Predicate<Media> predicate = media -> (media.getId()==id);
+	    fItemsOrdered.setPredicate(predicate);
+	    return fItemsOrdered;
 	}
 	
-	public void searchByTitleInCart(String title) {
-		System.out.println("Results:");
-		int Num=0;
-		for (int i=itemsOrdered.size()-1;i>=0;--i) {
-			if (itemsOrdered.get(i).isMatch(title)==true) {
-				System.out.println((++Num)+". "+itemsOrdered.get(i).toString());
-			}
-		}
-		if (Num==0) System.out.println("No discs have been found!");
+	public FilteredList<Media> searchByTitleInCart(String title) {
+		FilteredList<Media> fItemsOrdered = new FilteredList<>(itemsOrdered);
+		Predicate<Media> predicate = media -> (media.isMatch(title));
+		fItemsOrdered.setPredicate(predicate);
+	    return fItemsOrdered;
 	}
 	
 	public void emptyCart() {
 		itemsOrdered.clear();
+		System.out.println("This cart has been cleared");
 	}
 }

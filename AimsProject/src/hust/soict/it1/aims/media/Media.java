@@ -2,6 +2,7 @@ package hust.soict.it1.aims.media;
 
 import java.util.Comparator;
 import hust.soict.it1.aims.comparator.MediaComparatorByTitleCost;
+import hust.soict.it1.aims.exception.ComparisonException;
 import hust.soict.it1.aims.comparator.MediaComparatorByCostTitle;
 
 public abstract class Media {
@@ -60,8 +61,13 @@ public abstract class Media {
 		return false;
 	}
 	
-	public boolean equals(Media obj) {
-		if (obj.getTitle().equals(this.title)) return true;
+	public boolean equals(Object obj) {
+		if (obj instanceof Media) {
+			if (((Media)obj).getTitle().equals(this.title)) return true;
+		}
+		else {
+			ComparisonException.getErrorMessage();
+		}
 		return false;
 	}
 }

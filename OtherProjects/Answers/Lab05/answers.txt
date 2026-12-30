@@ -1,0 +1,3 @@
+14. Question: The Aims class must be updated to handle any exceptions generated when the play() methods are
+called. What happens when you don’t update for them to catch?
+Answer: If you don't update for them to catch, JAVA will catch the exceptions instead but the program may stop.

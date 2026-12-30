@@ -2,6 +2,13 @@ package hust.soict.it1.aims.media;
 
 import java.util.ArrayList;
 
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
+import hust.soict.it1.aims.exception.ComparisonException;
+import hust.soict.it1.aims.exception.PlayerException;
+
 public class CompactDisc extends Media implements Playable {
 	private String artist;
 	private ArrayList<Track> tracks = new ArrayList<Track>();
@@ -38,8 +45,13 @@ public class CompactDisc extends Media implements Playable {
 		return sum;
 	}
 	
-	public void addTrack(Track track) {
-		if (tracks.contains(track)==true) {
+	public boolean contains(Track track) throws ComparisonException {
+		for (Track t:tracks) if (track.equals(t)) return true;
+		return false;
+	}
+	
+	public void addTrack(Track track) throws ComparisonException {
+		if (contains(track)) {
 			System.out.println("This track already exists!");
 			return;
 		}
@@ -47,8 +59,8 @@ public class CompactDisc extends Media implements Playable {
 		System.out.println("This track has been added!");
 	}
 	
-	public void removeTrack(Track track) {
-		if (tracks.contains(track)==false) {
+	public void removeTrack(Track track) throws ComparisonException {
+		if (contains(track)==false) {
 			System.out.println("This author name doesn't exist!");
 			return;
 		}
@@ -56,13 +68,23 @@ public class CompactDisc extends Media implements Playable {
 		System.out.println("This track has been removed!");
 	}
 	
-	public void play() {
-		System.out.println("Playing CD: " + this.getTitle());
-		System.out.println("CD length: " + this.getLength());
-		int Num=0;
-		for (Track t: tracks) {
-			System.out.println("Track Number "+(++Num)+":");
-			t.play();
+	public void play(JDialog dialog) throws PlayerException {
+		if (this.getLength()>0) {
+			dialog.add(new JLabel("Playing CD: " + this.getTitle()));
+			dialog.add(new JLabel("CD length: " + this.getLength()));
+			int Num=0;
+			for (Track t: tracks) {
+				dialog.add(new JLabel("Track Number "+(++Num)+":"));
+				try {
+					t.play(dialog);
+				}
+				catch(PlayerException e) {
+					throw e;
+				}
+			}
+		}
+		else {
+			PlayerException.getErrorMessage();
 		}
 	}
 	
