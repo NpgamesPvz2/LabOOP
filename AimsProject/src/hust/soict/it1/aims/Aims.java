@@ -1,13 +1,15 @@
 package hust.soict.it1.aims;
 
 import hust.soict.it1.aims.cart.Cart;
+import hust.soict.it1.aims.exception.ComparisonException;
+import hust.soict.it1.aims.exception.PlayerException;
 import hust.soict.it1.aims.media.*;
 import hust.soict.it1.aims.screen.*;
 import hust.soict.it1.aims.store.Store;
 
 public class Aims {
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws PlayerException, ComparisonException {
 		Store store = new Store();
 		
 		DigitalVideoDisc dvd = new DigitalVideoDisc("The Lion King",
@@ -30,7 +32,7 @@ public class Aims {
 				"guide", 1.99f);
 		store.addMedia(book1);
 		
-		Track track = new Track("dance on the mars");
+		Track track = new Track("dance on the mars",56);
 		cd.addTrack(track);
 		
 		Cart cart = new Cart();

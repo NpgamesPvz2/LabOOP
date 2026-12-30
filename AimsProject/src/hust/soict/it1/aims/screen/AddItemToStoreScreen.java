@@ -178,7 +178,7 @@ public class AddItemToStoreScreen extends JFrame {
 					dialog.add(new JLabel("This item has been added"));
 				}
 				else {
-					dialog.add(new JLabel("This item already exists"));
+					dialog.add(new JLabel("Failed"));
 				}
 				dialog.setSize(200,100);
 				dialog.setVisible(true);

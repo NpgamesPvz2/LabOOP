@@ -7,6 +7,8 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import hust.soict.it1.aims.cart.Cart;
+import hust.soict.it1.aims.exception.SetCostException;
+import hust.soict.it1.aims.exception.SetLengthException;
 import hust.soict.it1.aims.media.DigitalVideoDisc;
 import hust.soict.it1.aims.store.Store;
 
@@ -48,9 +50,32 @@ public class AddDigitalVideoDiscToStoreScreen extends AddItemToStoreScreen {
 	public boolean addMedia() {
 		String title = tfTitle.getText();
 		String category = tfCategory.getText();
-		int length = Integer.parseInt(tfLength.getText());
 		String director = tfDirector.getText();
-		float cost = Float.parseFloat(tfCost.getText());
+		float cost = 0;
+		try {
+			cost = Float.parseFloat(tfCost.getText());
+		}
+		catch (Exception e) {
+			SetCostException.getErrorMessage();
+			return false;
+		}
+		if (cost<0) {
+			SetCostException.getErrorMessage();
+			return false;
+		}
+		
+		int length = 0;
+		try {
+			length = Integer.parseInt(tfLength.getText());
+		}
+		catch (Exception e) {
+			SetLengthException.getErrorMessage();
+			return false;
+		}
+		if (length<=0) {
+			SetCostException.getErrorMessage();
+			return false;
+		}
 		return store.addMedia(new DigitalVideoDisc(title,category,director,length,cost));
 	}
 }

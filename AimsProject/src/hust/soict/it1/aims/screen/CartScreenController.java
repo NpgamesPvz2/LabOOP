@@ -6,13 +6,13 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 
 import hust.soict.it1.aims.cart.Cart;
+import hust.soict.it1.aims.exception.PlayerException;
 import hust.soict.it1.aims.media.Media;
 import hust.soict.it1.aims.media.Playable;
 import hust.soict.it1.aims.store.Store;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.ListChangeListener;
-import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -138,7 +138,7 @@ public class CartScreenController {
 	}
 	
 	@FXML
-	public void btnPlayPressed() {
+	public void btnPlayPressed() throws PlayerException {
 		JDialog dialog = new JDialog();
 		dialog.setLayout(new GridLayout(10,1));
 		Media media = tblMedia.getSelectionModel().getSelectedItem();

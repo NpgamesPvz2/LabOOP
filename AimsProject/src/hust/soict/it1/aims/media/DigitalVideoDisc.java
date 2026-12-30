@@ -2,6 +2,9 @@ package hust.soict.it1.aims.media;
 
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
+import hust.soict.it1.aims.exception.PlayerException;
 
 public class DigitalVideoDisc extends Disc implements Playable {
 	private static int nbDigitalVideoDisc=0;
@@ -39,9 +42,14 @@ public class DigitalVideoDisc extends Disc implements Playable {
 		this.setId(++nbDigitalVideoDisc);
 	}
 	
-	public void play(JDialog dialog) {
-		dialog.add(new JLabel("Playing DVD: " + this.getTitle()));
-		dialog.add(new JLabel("DVD length: " + this.getLength()));
+	public void play(JDialog dialog) throws PlayerException {
+		if (this.getLength()>0) {
+			dialog.add(new JLabel("Playing DVD: " + this.getTitle()));
+			dialog.add(new JLabel("DVD length: " + this.getLength()));
+		}
+		else {
+			PlayerException.getErrorMessage();
+		}
 	}
 	
 	public String toString() {

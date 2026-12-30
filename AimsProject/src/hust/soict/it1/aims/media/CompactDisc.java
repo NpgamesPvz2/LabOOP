@@ -4,6 +4,10 @@ import java.util.ArrayList;
 
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
+import hust.soict.it1.aims.exception.ComparisonException;
+import hust.soict.it1.aims.exception.PlayerException;
 
 public class CompactDisc extends Media implements Playable {
 	private String artist;
@@ -41,12 +45,12 @@ public class CompactDisc extends Media implements Playable {
 		return sum;
 	}
 	
-	public boolean contains(Track track) {
+	public boolean contains(Track track) throws ComparisonException {
 		for (Track t:tracks) if (track.equals(t)) return true;
 		return false;
 	}
 	
-	public void addTrack(Track track) {
+	public void addTrack(Track track) throws ComparisonException {
 		if (contains(track)) {
 			System.out.println("This track already exists!");
 			return;
@@ -55,7 +59,7 @@ public class CompactDisc extends Media implements Playable {
 		System.out.println("This track has been added!");
 	}
 	
-	public void removeTrack(Track track) {
+	public void removeTrack(Track track) throws ComparisonException {
 		if (contains(track)==false) {
 			System.out.println("This author name doesn't exist!");
 			return;
@@ -64,13 +68,23 @@ public class CompactDisc extends Media implements Playable {
 		System.out.println("This track has been removed!");
 	}
 	
-	public void play(JDialog dialog) {
-		dialog.add(new JLabel("Playing CD: " + this.getTitle()));
-		dialog.add(new JLabel("CD length: " + this.getLength()));
-		int Num=0;
-		for (Track t: tracks) {
-			dialog.add(new JLabel("Track Number "+(++Num)+":"));
-			t.play(dialog);
+	public void play(JDialog dialog) throws PlayerException {
+		if (this.getLength()>0) {
+			dialog.add(new JLabel("Playing CD: " + this.getTitle()));
+			dialog.add(new JLabel("CD length: " + this.getLength()));
+			int Num=0;
+			for (Track t: tracks) {
+				dialog.add(new JLabel("Track Number "+(++Num)+":"));
+				try {
+					t.play(dialog);
+				}
+				catch(PlayerException e) {
+					throw e;
+				}
+			}
+		}
+		else {
+			PlayerException.getErrorMessage();
 		}
 	}
 	

@@ -13,9 +13,11 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import hust.soict.it1.aims.cart.Cart;
+import hust.soict.it1.aims.exception.PlayerException;
 import hust.soict.it1.aims.media.Media;
 import hust.soict.it1.aims.media.Playable;
 
@@ -59,7 +61,7 @@ public class MediaStore extends JPanel {
 		this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 	}
 	
-	public void playMedia() {
+	public void playMedia() throws PlayerException {
 		JDialog dialog = new JDialog();
 		dialog.setLayout(new GridLayout(10,1));
 		((Playable) media).play(dialog);
@@ -71,8 +73,8 @@ public class MediaStore extends JPanel {
 	
 	private class ButtonListener implements ActionListener {
 		@Override
-		public void actionPerformed(ActionEvent e) {
-			String button = e.getActionCommand();
+		public void actionPerformed(ActionEvent event) {
+			String button = event.getActionCommand();
 			if (button.equals("Add to cart")) {
 				JDialog dialog = new JDialog();
 				dialog.setTitle("Notification");
@@ -86,7 +88,11 @@ public class MediaStore extends JPanel {
 				dialog.setVisible(true);
 			}
 			else {
-				playMedia();
+				try {
+					playMedia();
+				} catch (PlayerException e) {
+					PlayerException.getErrorMessage();
+				}
 			}
 		}
 	}
