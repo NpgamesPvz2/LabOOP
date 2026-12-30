@@ -18,22 +18,24 @@ public class Store {
 		return false;
 	}
 	
-	public void addMedia(Media media) {
+	public boolean addMedia(Media media) {
 		if (contains(media)) {
-			System.out.println("This item already exists!");
-			return;
+			System.out.println("This item already exists");
+			return false;
 		}
 		itemsInStore.add(media);
-		System.out.println("This item has been added!");
+		System.out.println("This item has been added");
+		return true;
 	}
 	
-	public void removeMedia(Media media) {
+	public boolean removeMedia(Media media) {
 		if (contains(media)==false) {
-			System.out.println("This item doesn't exist!");
-			return;
+			System.out.println("This item doesn't exist");
+			return false;
 		}
 		itemsInStore.remove(media);
-		System.out.println("This item has been removed!");
+		System.out.println("This item has been removed");
+		return true;
 	}
 	
 	public void print() {

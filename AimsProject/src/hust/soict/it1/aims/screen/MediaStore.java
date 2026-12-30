@@ -74,7 +74,16 @@ public class MediaStore extends JPanel {
 		public void actionPerformed(ActionEvent e) {
 			String button = e.getActionCommand();
 			if (button.equals("Add to cart")) {
-				cart.addMedia(media);
+				JDialog dialog = new JDialog();
+				dialog.setTitle("Notification");
+				if (cart.addMedia(media)) {
+					dialog.add(new JLabel("This item has been added"));
+				}
+				else {
+					dialog.add(new JLabel("This item already exists"));
+				}
+				dialog.setSize(200,100);
+				dialog.setVisible(true);
 			}
 			else {
 				playMedia();

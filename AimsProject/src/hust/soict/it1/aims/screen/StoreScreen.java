@@ -7,6 +7,8 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 import javax.swing.Box;
@@ -26,10 +28,12 @@ import hust.soict.it1.aims.store.Store;
 public class StoreScreen extends JFrame {
 	private Store store;
 	private Cart cart;
+	private ButtonListener btnListener;
 	
 	public StoreScreen(Store store, Cart cart) {
 		this.store = store;
 		this.cart = cart;
+		btnListener = new ButtonListener();
 		Container cp = getContentPane();
 		cp.setLayout(new BorderLayout());
 		
@@ -53,13 +57,29 @@ public class StoreScreen extends JFrame {
 		JMenu menu = new JMenu("Options");
 		
 		JMenu smUpdateStore = new JMenu("Update Store");
-		smUpdateStore.add(new JMenuItem("Add Book"));
-		smUpdateStore.add(new JMenuItem("Add CD"));
-		smUpdateStore.add(new JMenuItem("Add DVD"));
+		JMenuItem tmp=null;
+		
+		tmp=new JMenuItem("Add Book");
+		tmp.addActionListener(btnListener);
+		smUpdateStore.add(tmp);
+		
+		tmp=new JMenuItem("Add CD");
+		tmp.addActionListener(btnListener);
+		smUpdateStore.add(tmp);
+		
+		tmp=new JMenuItem("Add DVD");
+		tmp.addActionListener(btnListener);
+		smUpdateStore.add(tmp);
 		
 		menu.add(smUpdateStore);
-		menu.add(new JMenuItem("View store"));
-		menu.add(new JMenuItem("View cart"));
+		
+		tmp=new JMenuItem("View store");
+		menu.add(tmp);
+		tmp.addActionListener(btnListener);
+		
+		tmp=new JMenuItem("View cart");
+		menu.add(tmp);
+		tmp.addActionListener(btnListener);
 		
 		JMenuBar menuBar = new JMenuBar();
 		menuBar.setLayout(new FlowLayout(FlowLayout.LEFT));
@@ -77,6 +97,7 @@ public class StoreScreen extends JFrame {
 		title.setForeground(Color.CYAN);
 		
 		JButton cart = new JButton("View cart");
+		cart.addActionListener(btnListener);
 		cart.setPreferredSize(new Dimension(100,50));
 		cart.setMaximumSize(new Dimension(100,50));
 		
@@ -102,5 +123,27 @@ public class StoreScreen extends JFrame {
 		}
 		
 		return center;
+	}
+	
+	private class ButtonListener implements ActionListener {
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			String button = e.getActionCommand();
+			if (button.equals("Add Book")) {
+				new AddBookToStoreScreen(store,cart);
+			}
+			else if (button.equals("Add CD")) {
+				new AddCompactDiscToStoreScreen(store,cart);
+			}
+			else if (button.equals("Add DVD")) {
+				new AddDigitalVideoDiscToStoreScreen(store,cart);
+			}
+			else if (button.equals("View cart")) {
+				new CartScreen(cart,store);
+			}
+			else if (button.equals("View store")) {
+				new StoreScreen(store,cart);
+			}
+		}
 	}
 }
