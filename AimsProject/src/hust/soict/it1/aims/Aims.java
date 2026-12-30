@@ -8,6 +8,8 @@ import java.util.Scanner;
 import hust.soict.it1.aims.cart.Cart;
 import hust.soict.it1.aims.media.DigitalVideoDisc;
 import hust.soict.it1.aims.media.Media;
+import hust.soict.it1.aims.media.Track;
+import hust.soict.it1.aims.screen.StoreScreen;
 import hust.soict.it1.aims.store.Store;
 import hust.soict.it1.aims.media.Book;
 import hust.soict.it1.aims.media.CompactDisc;
@@ -29,8 +31,14 @@ public class Aims {
 				"Manifesto", 18.99f);
 		npStore.addMedia(book);
 		
+		Track track = new Track("dance on the mars");
+		cd.addTrack(track);
+		
+		//for (int i=0;i<6;++i) npStore.addMedia(new Book(i+"u","m",1f));
+		
 		Cart cart = new Cart();
-		showMenu(npStore,cart);
+		//showMenu(npStore,cart);
+		new StoreScreen(npStore,cart);
 	}
 	
 	public static int typeInt() {
@@ -52,18 +60,6 @@ public class Aims {
 		String title = typeLine();
 		Media result = store.searchWholeTitleInStore(title);
 		return result;
-	}
-	
-	public static void checkAndPlayMedia(Media media) {
-		if (media instanceof CompactDisc) {
-			((CompactDisc) media).play();
-		}
-		if (media instanceof DigitalVideoDisc) {
-			((DigitalVideoDisc) media).play();
-		}
-		else {
-			System.out.println("This item is not a cd or dvd");
-		}
 	}
 	
 	public static void printList(List<Media> sorted) {
@@ -167,7 +163,7 @@ public class Aims {
 			}
 			else {
 				cart.addMedia(result);
-				System.out.println("Number of items ordered: "+cart.getItemsOrderedSize());
+				System.out.println("Number of items ordered: "+cart.getItemsOrdered().size());
 			}
 			storeMenu(store,cart);
 		}
@@ -177,7 +173,7 @@ public class Aims {
 				System.out.println("Invalid title!");
 			}
 			else {
-				checkAndPlayMedia(result);			
+				//checkAndPlayMedia(result);			
 			}
 			storeMenu(store,cart);
 		}
@@ -204,7 +200,7 @@ public class Aims {
 			mediaDetailsMenu(media,cart,store);
 		}
 		else if (option == 2) {
-			checkAndPlayMedia(media);
+			//checkAndPlayMedia(media);
 			mediaDetailsMenu(media,cart,store);
 		}
 		else {
@@ -276,12 +272,12 @@ public class Aims {
 				System.out.println("Invalid title!");
 			}
 			else {
-				checkAndPlayMedia(result);
+				//checkAndPlayMedia(result);
 			}
 			cartMenu(cart,store);
 		}
 		else if (option == 5) {
-			if (cart.getItemsOrderedSize()==0) {
+			if (cart.getItemsOrdered().size()==0) {
 				System.out.println("This cart is empty!");
 				cartMenu(cart,store);
 			}

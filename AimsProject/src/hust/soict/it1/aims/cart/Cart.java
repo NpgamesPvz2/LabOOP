@@ -10,10 +10,6 @@ public class Cart {
 	public ArrayList<Media> getItemsOrdered() {
 		return itemsOrdered;
 	}
-
-	public int getItemsOrderedSize() {
-		return itemsOrdered.size();
-	}
 	
 	public boolean contains(Media media) {
 		for (Media m: itemsOrdered) if (m.equals(media)) return true;
@@ -21,7 +17,7 @@ public class Cart {
 	}
 	
 	public void addMedia(Media media) {
-		if (this.contains(media)) {
+		if (contains(media)) {
 			System.out.println("This item already exists!");
 			return;
 		}
@@ -30,7 +26,7 @@ public class Cart {
 	}
 	
 	public void removeMedia(Media media) {
-		if (itemsOrdered.contains(media)==false) {
+		if (contains(media)==false) {
 			System.out.println("This item doesn't exist!");
 			return;
 		}

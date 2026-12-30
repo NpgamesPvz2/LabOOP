@@ -7,6 +7,10 @@ import hust.soict.it1.aims.media.Media;
 public class Store {
 	private ArrayList<Media> itemsInStore = new ArrayList<Media>();
 	
+	public ArrayList<Media> getItemsInStore() {
+		return itemsInStore;
+	}
+	
 	public boolean contains(Media media) {
 		for (Media m: itemsInStore) {
 			if (m.equals(media)) return true;
@@ -15,7 +19,7 @@ public class Store {
 	}
 	
 	public void addMedia(Media media) {
-		if (this.contains(media)) {
+		if (contains(media)) {
 			System.out.println("This item already exists!");
 			return;
 		}
@@ -24,7 +28,7 @@ public class Store {
 	}
 	
 	public void removeMedia(Media media) {
-		if (itemsInStore.contains(media)==false) {
+		if (contains(media)==false) {
 			System.out.println("This item doesn't exist!");
 			return;
 		}

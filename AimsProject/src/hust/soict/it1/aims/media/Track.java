@@ -1,11 +1,18 @@
 package hust.soict.it1.aims.media;
 
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+
 public class Track implements Playable {
 	private String title;
 	private int length;
 	
 	public Track() {
 		
+	}
+	
+	public Track(String title) {
+		this.title = title;
 	}
 	
 	public Track(String title, int length) {
@@ -21,9 +28,9 @@ public class Track implements Playable {
 		return length;
 	}
 	
-	public void play() {
-		System.out.println("Playing Track: " + this.getTitle());
-		System.out.println("Track length: " + this.getLength());
+	public void play(JDialog dialog) {
+		dialog.add(new JLabel("Playing Track: " + this.getTitle()));
+		dialog.add(new JLabel("Track length: " + this.getLength()));
 	}
 	
 	public boolean equals(Track obj) {
